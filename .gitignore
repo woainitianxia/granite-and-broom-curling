@@ -1,0 +1,14 @@
+# temp / build output
+out/
+dossier.json
+*.log
+*.tmp
+.DS_Store
+node_modules/
+# secrets / credentials: never commit
+*.env
+.env*
+*keypair*.json
+wallet.json
+*_key.txt
+credentials*

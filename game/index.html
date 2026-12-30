@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Granite &amp; Broom — Championship Curling</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="team-panel red">
+        <div class="score-box" id="red-score">0</div>
+        <div class="team-meta">
+          <div class="team-header">
+            <span>CRIMSON</span>
+            <span class="hammer-tag active" id="red-hammer">HAMMER</span>
+          </div>
+          <div class="pips" id="red-pips"></div>
+        </div>
+      </div>
+
+      <div class="center-status">
+        <div class="status-row">
+          <span class="badge" id="end-badge">END 1 / 4</span>
+          <span class="badge fgz" id="fgz-badge">FGZ ACTIVE</span>
+        </div>
+        <span class="badge turn" id="turn-badge">READY TO PLAY</span>
+      </div>
+
+      <div class="team-panel yellow">
+        <div class="team-meta">
+          <div class="team-header">
+            <span class="hammer-tag" id="yellow-hammer">HAMMER</span>
+            <span>AMBER</span>
+          </div>
+          <div class="pips" id="yellow-pips"></div>
+        </div>
+        <div class="score-box" id="yellow-score">0</div>
+      </div>
+    </header>
+
+    <main id="stage">
+      <canvas id="rink-canvas"></canvas>
+
+      <section class="modal" id="title-modal">
+        <div class="card">
+          <div class="eyebrow">CHAMPIONSHIP CURLING</div>
+          <h1>GRANITE &amp; BROOM</h1>
+          <p class="subtitle">
+            Authentic pebbled-ice curl, elastic granite takeouts, 5-rock Free Guard Zone, and interactive sweeping.
+          </p>
+
+          <div class="option-row">
+            <span class="ctrl-label">MODE</span>
+            <div class="option-pills">
+              <button class="btn active" data-mode="1p">1P vs AI Skip</button>
+              <button class="btn" data-mode="2p">2P Local</button>
+            </div>
+          </div>
+
+          <div class="option-row">
+            <span class="ctrl-label">AI LEVEL</span>
+            <div class="option-pills">
+              <button class="btn" data-diff="club">Club</button>
+              <button class="btn active" data-diff="pro">Pro</button>
+              <button class="btn" data-diff="champ">Champ</button>
+            </div>
+          </div>
+
+          <div class="option-row">
+            <span class="ctrl-label">MATCH LENGTH</span>
+            <div class="option-pills">
+              <button class="btn active" data-ends="4">4 Ends</button>
+              <button class="btn" data-ends="8">8 Ends</button>
+            </div>
+          </div>
+
+          <button class="btn primary start-btn" id="btn-start-match">TAKE THE ICE</button>
+          <p class="hint-line">Aim with Mouse or W/S · Scroll or A/D for Weight · Q/E Spin · Hold SPACE to Sweep</p>
+        </div>
+      </section>
+
+      <section class="modal hidden" id="end-modal">
+        <div class="card">
+          <div class="eyebrow">OFFICIAL SCOREBOARD</div>
+          <h2 id="end-title">END 1 COMPLETE</h2>
+          <p class="subtitle" id="end-subtitle"></p>
+          <table class="score-table">
+            <thead>
+              <tr><th>END</th><th>CRIMSON</th><th>AMBER</th><th>TOTAL</th></tr>
+            </thead>
+            <tbody id="end-table-body"></tbody>
+          </table>
+          <button class="btn primary start-btn" id="btn-next-end">START NEXT END</button>
+        </div>
+      </section>
+
+      <section class="modal hidden" id="help-modal">
+        <div class="card">
+          <div class="eyebrow">HOW TO PLAY</div>
+          <h2>CONTROLS &amp; RULES</h2>
+          <ul class="help-list">
+            <li><strong>Aim:</strong> Move mouse over the sheet (or press <strong>W / S</strong> / <strong>↑ / ↓</strong>).</li>
+            <li><strong>Weight:</strong> Scroll wheel, drag horizontally, use the Weight slider, or press <strong>A / D</strong>.</li>
+            <li><strong>Curl Spin:</strong> Press <strong>Q</strong> (Out-Turn CCW ↺) or <strong>E</strong> (In-Turn CW ↻).</li>
+            <li><strong>Deliver &amp; Sweep:</strong> Click or press <strong>SPACE</strong> to release. Hold <strong>SPACE</strong> or mouse while sliding to sweep ahead of the stone — reducing friction and straightening curl!</li>
+            <li><strong>Rules:</strong> Stones must cross the Far Hog Line. During the first 5 stones (Free Guard Zone), opponent guards outside the house cannot be removed.</li>
+          </ul>
+          <button class="btn primary start-btn" id="btn-close-help">BACK TO ICE</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bottombar">
+      <div class="control-group weight-wrap">
+        <span class="ctrl-label">WEIGHT</span>
+        <div class="weight-bar">
+          <div id="weight-fill"></div>
+          <input id="weight-slider" type="range" min="3.8" max="10.6" step="0.05" value="6.65" />
+        </div>
+        <span id="weight-label">DRAW (42%)</span>
+      </div>
+
+      <div class="control-group">
+        <span class="ctrl-label">CURL</span>
+        <button class="btn" id="btn-out-turn">↺ OUT-TURN (Q)</button>
+        <button class="btn active" id="btn-in-turn">↻ IN-TURN (E)</button>
+      </div>
+
+      <div class="control-group">
+        <button class="btn primary" id="btn-action">DELIVER STONE (SPACE)</button>
+        <button class="btn" id="btn-mute">SOUND: ON</button>
+        <button class="btn" id="btn-help">HELP</button>
+        <button class="btn" id="btn-restart">MENU</button>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
